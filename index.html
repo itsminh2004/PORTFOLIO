@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio Vũ Ngọc Minh: phát triển sản phẩm full-stack với Python, Odoo, Spring Boot và RAG.">
+<title>Vũ Ngọc Minh — Portfolio</title>
+<style>
+
+:root{color-scheme:light;--ink:#2a1826;--muted:#67505a;--paper:#fcf7ee;--line:#dfc5bb;--accent:#b62e1d;--coral:#f04f35;--peach:#ffe5d9;--white:#fffaf4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}a{color:inherit;text-underline-offset:4px}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}h1,h2,h3,p{margin:0}p{color:var(--muted)}h2{font-size:clamp(1.65rem,3.5vw,2.7rem);line-height:1.12;letter-spacing:-.04em}h3{line-height:1.25}
+.wrap{width:min(1110px,calc(100% - 48px));margin:auto}.top,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0}.top{border-bottom:2px solid var(--coral)}.brand{font:bold 1.32rem Georgia,serif;text-decoration:none}.top nav{display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-size:.91rem}.top nav a{text-decoration:none}.top nav a:hover,.top nav [aria-current]{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:62px 0 48px}.hero h1,.page-title{font-size:clamp(3rem,8.5vw,7.1rem);line-height:.94;letter-spacing:-.075em;margin:12px 0 15px}.subtitle{font:italic clamp(1.35rem,3.2vw,2.12rem)/1.2 Georgia,serif;margin-bottom:15px}.hero p{max-width:47ch}.label,.stack{font:.82rem/1.5 Consolas,monospace;color:var(--accent);font-weight:700}.button{display:inline-block;background:var(--accent);color:white;padding:10px 17px;border-radius:9px;font-weight:750;text-decoration:none}.button:hover{background:#8d2115}.hero .button{margin-top:22px}
+.demo{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 14px 32px #63291212;scroll-margin:20px}.demo-head,.demo-controls,.demo-output{padding:15px 20px}.demo-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}.demo-head span{background:var(--peach);color:var(--accent);padding:3px 8px;border-radius:5px;font-size:.76rem;font-weight:700}.demo-controls p{font-size:.8rem;margin-bottom:8px}.choices{display:flex;flex-wrap:wrap;gap:6px}.choice{padding:5px 9px;font-size:.8rem;text-align:left;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}.choice[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}.demo-output{padding-top:0}.demo-output h3{background:var(--peach);padding:8px 12px;border-radius:10px;margin:0 0 8px auto;width:fit-content;font-size:.95rem}.trace{margin:0;padding-left:23px;font-size:.85rem}.trace span{display:block;color:var(--muted)}.trace li+li{margin-top:5px}.outcome{margin-top:9px;font-size:.86rem}
+.section{border-top:2px solid var(--coral);padding:28px 0 38px}.section h2{margin-bottom:16px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:var(--white);border:1px solid var(--line);border-radius:11px;padding:17px}.card h3{margin:6px 0 9px}.card p{font-size:.9rem}.card a,summary{display:inline-block;color:var(--accent);font-weight:700;margin-top:10px;cursor:pointer}.card li{font-size:.88rem}.detail{padding:48px 0 30px}.detail .page-title{font-size:clamp(2.8rem,7vw,5rem)}.detail .intro{max-width:64ch;margin-top:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}.two h2{font-size:1.5rem}.two ul{margin:0;padding-left:20px}.flow{display:flex;flex-wrap:wrap;gap:9px;list-style:none;padding:0;margin:0}.flow li{border:1px solid var(--line);padding:8px 11px;border-radius:8px;background:var(--peach)}.timeline{margin:0;list-style:none;padding:0 0 0 22px;border-left:2px solid var(--coral)}.timeline li{position:relative;padding:0 0 24px}.timeline li::before{content:"";position:absolute;left:-28px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--coral)}.journey-title{font:italic clamp(3.4rem,9vw,7rem)/1.04 Georgia,serif}.journey-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:46px}.journey-layout .intro{margin-top:18px}footer{border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+@media(max-width:760px){.hero,.two,.journey-layout{grid-template-columns:1fr;gap:24px}.hero{padding:37px 0 29px}.cards{grid-template-columns:1fr}.top nav{gap:10px}}
+@media(max-width:430px){.wrap{width:calc(100% - 28px)}.top{align-items:flex-start}.top nav{justify-content:flex-end}}
+
+</style>
+</head>
+<body id="top">
+<header class="wrap top"><a class="brand" href="index.html">Vũ Ngọc Minh</a><nav aria-label="Điều hướng chính"><a href="index.html" aria-current="page">Trang chủ</a><a href="index.html#du-an">Dự án</a><a href="hanh-trinh.html">Hành trình</a></nav></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="name">
+<div><p class="label">Ứng tuyển AI Product Builder · Fullstack</p><h1 id="name">Vũ Ngọc<br>Minh</h1><p class="subtitle">Phát triển sản phẩm web và AI</p><p>Mình xây dựng giao diện, API và các quy trình nghiệp vụ. Hai dự án tiêu biểu là chatbot RAG tư vấn sản phẩm và hệ thống điều vận trên Odoo.</p><a class="button" href="#du-an">Xem dự án →</a></div>
+<div class="demo" id="mo-phong" aria-labelledby="demo-title"><div class="demo-head"><h2 id="demo-title" style="font-size:1.25rem">Chatbot RAG</h2><span>Mô phỏng</span></div><div class="demo-controls"><p>Chọn một tình huống để xem luồng xử lý bằng dữ liệu mẫu.</p><div class="choices" role="group" aria-label="Tình huống tư vấn"><button class="choice" type="button" data-case="recommend" aria-pressed="true">Tư vấn theo ngân sách</button><button class="choice" type="button" data-case="compare" aria-pressed="false">So sánh cấu hình</button><button class="choice" type="button" data-case="fallback" aria-pressed="false">Tìm kiếm vector trả về rỗng</button></div></div>
+<div class="demo-output" aria-live="polite" aria-atomic="true"><h3 id="scenario">Tìm laptop trong ngân sách 20 triệu</h3><ol class="trace"><li><strong>Phân loại yêu cầu</strong><span>Nhận diện nhu cầu tư vấn và ngân sách 20 triệu.</span></li><li><strong>Truy xuất dữ liệu</strong><span>Tìm sản phẩm phù hợp trong danh mục đã lập chỉ mục.</span></li><li><strong>Tổng hợp phản hồi</strong><span>Đưa thông tin sản phẩm tìm được vào ngữ cảnh cho Gemini.</span></li></ol><p class="outcome">Kết quả mẫu: gợi ý các lựa chọn phù hợp và giải thích điểm nổi bật.</p></div></div>
+</section>
+<section class="section" id="du-an" aria-labelledby="work"><h2 id="work">Dự án đã xây dựng</h2><div class="cards">
+<article class="card"><p class="stack">Spring Boot · FastAPI · ChromaDB</p><h3>Website bán sản phẩm công nghệ</h3><p>Đồ án tích hợp giao diện cửa hàng, quản trị, đặt hàng và chatbot tư vấn trên dữ liệu sản phẩm.</p><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Xây dựng API sản phẩm, giỏ hàng và đơn hàng, tích hợp luồng thanh toán VNPay.</li><li>Quản lý giá và tồn kho theo biến thể màu và RAM/ROM.</li><li>Tách chatbot thành dịch vụ FastAPI, dùng ChromaDB để truy xuất và truy vấn SQL khi kết quả vector rỗng.</li></ul></details></article>
+<article class="card"><p class="stack">Python · Odoo · PostgreSQL</p><h3>Dispatch Fleet</h3><p>Module điều vận quản lý bàn giao xe, điểm giao hàng và tiến độ chuyến theo vai trò.</p><a href="dispatch-fleet.html">Xem chi tiết Dispatch Fleet →</a><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Kiểm tra quyền chuyển trạng thái ở tầng model và khóa trường nghiệp vụ sau các mốc bàn giao.</li><li>Gửi thông báo theo sự kiện để tài xế, điều vận và quản lý biết bước tiếp theo.</li><li>Triển khai lên Ubuntu bằng systemd và xử lý lỗi kết nối WebSocket sau triển khai.</li></ul></details></article>
+<article class="card"><p class="stack">Ứng dụng web nội bộ</p><h3>Theo dõi tiến độ Ban QLDA</h3><p>Tra cứu danh mục và theo dõi 12 bước từ chủ trương đến quyết toán.</p><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Xây dựng tìm kiếm tiếng Việt không dấu.</li><li>Trình bày cùng dữ liệu tiến độ qua ma trận, Kanban và dòng thời gian để phù hợp nhiều cách tra cứu.</li></ul></details></article>
+</div></section>
+
+</main>
+<footer class="wrap"><span>Vũ Ngọc Minh</span><a href="#top">Về đầu trang ↑</a></footer>
+<script>
+const initialTrace = [...document.querySelectorAll('.trace li')].map(item => [
+  item.querySelector('strong').textContent, item.querySelector('span').textContent
+]);
+const scenarios = {
+  recommend: {
+    title: document.querySelector('#scenario').textContent,
+    trace: initialTrace,
+    outcome: document.querySelector('.outcome').textContent
+  },
+  compare: {
+    title: 'So sánh cấu hình hai sản phẩm',
+    trace: [
+      ['Phân loại yêu cầu', 'Nhận diện ý định so sánh.'],
+      ['Đọc dữ liệu danh mục', 'Lấy cấu hình RAM, ROM và giá của từng sản phẩm.'],
+      ['Trình bày dữ liệu', 'Đặt các thông số cạnh nhau để người mua dễ đối chiếu.']
+    ],
+    outcome: 'Kết quả mẫu: bảng so sánh theo RAM, ROM và giá.'
+  },
+  fallback: {
+    title: 'Tiếp tục tư vấn khi truy xuất vector trả về rỗng',
+    trace: [
+      ['Nhận yêu cầu tư vấn', 'Lấy điều kiện về ngân sách và danh mục từ câu hỏi.'],
+      ['Truy xuất vector', 'ChromaDB không trả về sản phẩm phù hợp trong tình huống mẫu.'],
+      ['Truy vấn dự phòng', 'Dùng SQL để tìm trong danh mục theo điều kiện đã nhận diện.']
+    ],
+    outcome: 'Kết quả mẫu: dùng dữ liệu SQL nếu tìm thấy sản phẩm phù hợp.'
+  }
+};
+const choices = document.querySelectorAll('.choice');
+const rows = document.querySelectorAll('.trace li');
+for (const choice of choices) {
+  choice.addEventListener('click', () => {
+    const scenario = scenarios[choice.dataset.case];
+    for (const option of choices) option.setAttribute('aria-pressed', String(option === choice));
+    document.querySelector('#scenario').textContent = scenario.title;
+    rows.forEach((row, index) => {
+      const [label, description] = scenario.trace[index];
+      row.querySelector('strong').textContent = label;
+      row.querySelector('span').textContent = description;
+    });
+    document.querySelector('.outcome').textContent = scenario.outcome;
+  });
+}
+</script>
+</body>
+</html>
+
