@@ -66,7 +66,7 @@ footer{border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
 .timeline h2{font-size:1.35rem}
 .journey-layout .button{margin-top:18px}
 .flow li:not(:last-child)::after{content:"→";margin-left:9px;color:var(--accent)}
-footer nav{display:flex;gap:16px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 16px}
 html{scroll-behavior:smooth}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:12px;top:12px;z-index:9;background:var(--white);padding:10px 16px}
