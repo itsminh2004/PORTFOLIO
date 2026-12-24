@@ -6,40 +6,35 @@ function press(buttons, active) {
   for (const button of buttons) button.setAttribute('aria-pressed', String(button === active));
 }
 
-/* Tên ở đầu trang: chữ gần con trỏ giãn ra, các chữ còn lại co vào nên bề ngang dòng gần như không đổi. */
-function stretchName(name) {
-  const lines = $$('.line', name).map((line) => $$('span', line).map((el) => ({ el, now: 94, goal: 94 })));
-  const letters = lines.flat();
+/* Tên ở đầu trang: các chữ gần con trỏ nhấc lên rồi trở về chỗ cũ. */
+function liftName(name) {
+  const letters = $$('.line span', name).map((el) => ({ el, now: 0, goal: 0 }));
   let frame = 0;
 
   function aim(x, y) {
+    const box = name.getBoundingClientRect();
     const size = parseFloat(getComputedStyle(name).fontSize);
-    for (const line of lines) {
-      const pull = line.map(({ el }) => {
-        const box = el.getBoundingClientRect();
-        const distance = Math.hypot(box.left + box.width / 2 - x, (box.top + box.height / 2 - y) * 0.7);
-        return Math.exp(-((distance / (size * 0.75)) ** 2));
-      });
-      const mean = pull.reduce((sum, value) => sum + value, 0) / pull.length;
-      line.forEach((letter, i) => {
-        letter.goal = Math.min(125, Math.max(62, 94 + 62 * (pull[i] - mean)));
-      });
+    for (const letter of letters) {
+      const { el } = letter;
+      const dx = box.left + el.offsetLeft - name.offsetLeft + el.offsetWidth / 2 - x;
+      const dy = box.top + el.offsetTop - name.offsetTop + el.offsetHeight / 2 - y;
+      letter.goal = -0.11 * size * Math.exp(-((Math.hypot(dx, dy) / (size * 0.6)) ** 2));
     }
     run();
   }
 
   function rest() {
-    for (const letter of letters) letter.goal = 94;
+    for (const letter of letters) letter.goal = 0;
     run();
   }
 
   function step() {
     let moving = false;
     for (const letter of letters) {
-      letter.now += (letter.goal - letter.now) * 0.14;
+      letter.now += (letter.goal - letter.now) * 0.16;
       if (Math.abs(letter.goal - letter.now) > 0.1) moving = true;
       else letter.now = letter.goal;
-      letter.el.style.fontStretch = `${letter.now.toFixed(1)}%`;
+      letter.el.style.transform = `translateY(${letter.now.toFixed(1)}px)`;
     }
     frame = moving ? requestAnimationFrame(step) : 0;
   }
@@ -52,11 +47,11 @@ function stretchName(name) {
   name.addEventListener('pointermove', (event) => { touched = true; aim(event.clientX, event.clientY); });
   name.addEventListener('pointerleave', rest);
 
-  /* Một nhịp quét khi mở trang, dừng ngay nếu người xem đã chạm vào tên. */
+  /* Một nhịp lướt qua tên khi mở trang, dừng ngay nếu người xem đã chạm vào tên. */
   const start = performance.now();
   (function sweep(time) {
     if (touched) return;
-    const progress = Math.max(0, time - start) / 1500;
+    const progress = Math.max(0, time - start) / 1200;
     if (progress >= 1) return rest();
     const box = name.getBoundingClientRect();
     aim(box.left + box.width * progress, box.top + box.height * progress);
@@ -65,13 +60,12 @@ function stretchName(name) {
 }
 
 const name = $('.name');
-if (name && !calm.matches) document.fonts.ready.then(() => stretchName(name));
+if (name && !calm.matches) liftName(name);
 
 /* Demo chatbot RAG */
 const cases = {
   recommend: {
     title: 'Tìm laptop trong ngân sách 20 triệu',
-    legs: [['w-ask', 'classify'], ['w-chroma', 'chroma'], ['w-chroma-out', 'answer']],
     trace: [
       ['Phân loại yêu cầu', 'Nhận diện nhu cầu tư vấn và ngân sách 20 triệu.'],
       ['Truy xuất dữ liệu', 'Tìm sản phẩm phù hợp trong danh mục đã lập chỉ mục.'],
@@ -81,7 +75,6 @@ const cases = {
   },
   compare: {
     title: 'So sánh cấu hình hai sản phẩm',
-    legs: [['w-ask', 'classify'], ['w-sql', 'sql'], ['w-sql-out', 'answer']],
     trace: [
       ['Phân loại yêu cầu', 'Nhận diện ý định so sánh.'],
       ['Đọc dữ liệu danh mục', 'Lấy cấu hình RAM, ROM và giá của từng sản phẩm.'],
@@ -91,7 +84,6 @@ const cases = {
   },
   fallback: {
     title: 'Tiếp tục tư vấn khi truy xuất vector trả về rỗng',
-    legs: [['w-ask', 'classify'], ['w-chroma', 'chroma', true], ['w-cross', 'sql'], ['w-sql-out', 'answer']],
     trace: [
       ['Nhận yêu cầu tư vấn', 'Lấy điều kiện về ngân sách và danh mục từ câu hỏi.'],
       ['Truy xuất vector', 'ChromaDB không trả về sản phẩm phù hợp trong tình huống mẫu.'],
@@ -102,63 +94,32 @@ const cases = {
 };
 
 function setUpRag(demo) {
-  const packet = $('.packet', demo);
   const rows = $$('.trace li', demo);
+  const outcome = $('.outcome', demo);
   const buttons = $$('.choice', demo);
-  let turn = 0;
+  let timers = [];
 
-  function travel(wire, current) {
-    const length = wire.getTotalLength();
-    return new Promise((resolve) => {
-      const start = performance.now();
-      (function step(time) {
-        if (current !== turn) return resolve();
-        const t = Math.min(1, Math.max(0, time - start) / 620);
-        const eased = t < 0.5 ? 2 * t * t : 1 - ((2 - 2 * t) ** 2) / 2;
-        const point = wire.getPointAtLength(length * eased);
-        packet.setAttribute('cx', point.x);
-        packet.setAttribute('cy', point.y);
-        if (t < 1) requestAnimationFrame(step);
-        else resolve();
-      })(start);
-    });
-  }
-
-  async function play(key) {
-    const current = ++turn;
+  /* Các bước hiện lần lượt theo đúng thứ tự xử lý. */
+  function play(key) {
     const scenario = cases[key];
+    timers.forEach(clearTimeout);
     $('#scenario').textContent = scenario.title;
-    $('.outcome', demo).textContent = scenario.outcome;
+    outcome.textContent = scenario.outcome;
     rows.forEach((row, i) => {
       $('strong', row).textContent = scenario.trace[i][0];
       $('span', row).textContent = scenario.trace[i][1];
-      row.classList.toggle('on', calm.matches);
     });
-    for (const node of $$('.node', demo)) node.classList.remove('on', 'miss');
-    $('#n-ask').classList.add('on');
-    for (const [i, [wire, node, miss]] of scenario.legs.entries()) {
-      if (!calm.matches) await travel($(`#${wire}`), current);
-      if (current !== turn) return;
-      $(`#n-${node}`).classList.add(miss ? 'miss' : 'on');
-      rows[i]?.classList.add('on');
-      if (!calm.matches) await new Promise((resolve) => setTimeout(resolve, 320));
-      if (current !== turn) return;
-    }
-    const end = $(`#${scenario.legs.at(-1)[0]}`);
-    const point = end.getPointAtLength(end.getTotalLength());
-    packet.setAttribute('cx', point.x);
-    packet.setAttribute('cy', point.y);
+    if (calm.matches) return;
+    timers = [...rows, outcome].map((item, i) => {
+      item.classList.add('wait');
+      return setTimeout(() => item.classList.remove('wait'), 250 + i * 550);
+    });
   }
 
   for (const button of buttons) {
     button.addEventListener('click', () => { press(buttons, button); play(button.dataset.case); });
   }
-  if (calm.matches) return void play('recommend');
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    observer.disconnect();
-    if (!turn) play('recommend');
-  }, { threshold: 0.4 }).observe(demo);
+  play('recommend');
 }
 
 const rag = $('.rag');
