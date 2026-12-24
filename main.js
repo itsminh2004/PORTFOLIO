@@ -66,6 +66,7 @@ if (name && !calm.matches) liftName(name);
 const cases = {
   recommend: {
     title: 'Tìm laptop trong ngân sách 20 triệu',
+    legs: [['w-ask', 'classify'], ['w-chroma', 'chroma'], ['w-chroma-out', 'answer']],
     trace: [
       ['Phân loại yêu cầu', 'Nhận diện nhu cầu tư vấn và ngân sách 20 triệu.'],
       ['Truy xuất dữ liệu', 'Tìm sản phẩm phù hợp trong danh mục đã lập chỉ mục.'],
@@ -75,6 +76,7 @@ const cases = {
   },
   compare: {
     title: 'So sánh cấu hình hai sản phẩm',
+    legs: [['w-ask', 'classify'], ['w-sql', 'sql'], ['w-sql-out', 'answer']],
     trace: [
       ['Phân loại yêu cầu', 'Nhận diện ý định so sánh.'],
       ['Đọc dữ liệu danh mục', 'Lấy cấu hình RAM, ROM và giá của từng sản phẩm.'],
@@ -84,6 +86,7 @@ const cases = {
   },
   fallback: {
     title: 'Tiếp tục tư vấn khi truy xuất vector trả về rỗng',
+    legs: [['w-ask', 'classify'], ['w-chroma', 'chroma', true], ['w-cross', 'sql'], ['w-sql-out', 'answer']],
     trace: [
       ['Nhận yêu cầu tư vấn', 'Lấy điều kiện về ngân sách và danh mục từ câu hỏi.'],
       ['Truy xuất vector', 'ChromaDB không trả về sản phẩm phù hợp trong tình huống mẫu.'],
@@ -94,32 +97,67 @@ const cases = {
 };
 
 function setUpRag(demo) {
+  const packet = $('.packet', demo);
   const rows = $$('.trace li', demo);
   const outcome = $('.outcome', demo);
   const buttons = $$('.choice', demo);
-  let timers = [];
+  let turn = 0;
 
-  /* Các bước hiện lần lượt theo đúng thứ tự xử lý. */
-  function play(key) {
+  function travel(wire, current) {
+    const length = wire.getTotalLength();
+    return new Promise((resolve) => {
+      const start = performance.now();
+      (function step(time) {
+        if (current !== turn) return resolve();
+        const t = Math.min(1, Math.max(0, time - start) / 620);
+        const eased = t < 0.5 ? 2 * t * t : 1 - ((2 - 2 * t) ** 2) / 2;
+        const point = wire.getPointAtLength(length * eased);
+        packet.setAttribute('cx', point.x);
+        packet.setAttribute('cy', point.y);
+        if (t < 1) requestAnimationFrame(step);
+        else resolve();
+      })(start);
+    });
+  }
+
+  async function play(key) {
+    const current = ++turn;
     const scenario = cases[key];
-    timers.forEach(clearTimeout);
     $('#scenario').textContent = scenario.title;
     outcome.textContent = scenario.outcome;
+    outcome.classList.toggle('wait', !calm.matches);
     rows.forEach((row, i) => {
       $('strong', row).textContent = scenario.trace[i][0];
       $('span', row).textContent = scenario.trace[i][1];
+      row.classList.remove('on');
     });
-    if (calm.matches) return;
-    timers = [...rows, outcome].map((item, i) => {
-      item.classList.add('wait');
-      return setTimeout(() => item.classList.remove('wait'), 250 + i * 550);
-    });
+    for (const node of $$('.node', demo)) node.classList.remove('on', 'miss');
+    $('#n-ask').classList.add('on');
+    for (const [i, [wire, node, miss]] of scenario.legs.entries()) {
+      if (!calm.matches) await travel($(`#${wire}`), current);
+      if (current !== turn) return;
+      $(`#n-${node}`).classList.add(miss ? 'miss' : 'on');
+      /* Mỗi lúc chỉ hiện lời giải thích của bước đang chạy. */
+      if (rows[i]) rows.forEach((row, j) => row.classList.toggle('on', j === i));
+      if (!calm.matches) await new Promise((resolve) => setTimeout(resolve, 900));
+      if (current !== turn) return;
+    }
+    outcome.classList.remove('wait');
+    const end = $(`#${scenario.legs.at(-1)[0]}`);
+    const point = end.getPointAtLength(end.getTotalLength());
+    packet.setAttribute('cx', point.x);
+    packet.setAttribute('cy', point.y);
   }
 
   for (const button of buttons) {
     button.addEventListener('click', () => { press(buttons, button); play(button.dataset.case); });
   }
-  play('recommend');
+  if (calm.matches) return void play('recommend');
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    if (!turn) play('recommend');
+  }, { threshold: 0.4 }).observe(demo);
 }
 
 const rag = $('.rag');

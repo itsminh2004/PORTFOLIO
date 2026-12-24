@@ -89,8 +89,19 @@ html{scroll-behavior:smooth}
 .choice{min-height:36px;transition:background-color .2s}
 .choice:hover{background:var(--peach)}
 .choice[aria-pressed=true]:hover{background:#8d2115}
-.trace li{transition:opacity .35s,translate .35s}
-.trace li.wait{opacity:.2;translate:10px 0}
+
+/* Sơ đồ chatbot RAG */
+.rag svg{display:block;width:100%;max-width:400px;margin:4px auto 10px}
+.wire{fill:none;stroke:var(--line);stroke-width:3}
+.node rect{fill:var(--peach);stroke:var(--line);transition:fill .3s}
+.node text{font:700 14px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;transition:fill .3s}
+.node.on rect{fill:var(--accent)}
+.node.on text{fill:#fff}
+.node.miss rect{fill:var(--white);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4}
+.packet{fill:var(--coral);stroke:var(--white);stroke-width:3}
+.rag .trace{display:grid}
+.rag .trace li{grid-area:1/1;margin:0;opacity:0;translate:10px 0;transition:opacity .3s,translate .3s}
+.rag .trace li.on{opacity:1;translate:0}
 .outcome{transition:opacity .35s}
 .outcome.wait{opacity:.2}
 
