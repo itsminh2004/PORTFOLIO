@@ -11,14 +11,35 @@
 <meta name="theme-color" content="#b62e1d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23b62e1d%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Georgia%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%23fffaf4%22 text-anchor=%22middle%22%3EVM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
 </head>
 <body id="top">
-<header class="wrap top"><a class="brand" href="index.html">Vũ Ngọc Minh</a><nav aria-label="Điều hướng chính"><a href="index.html">Trang chủ</a><a href="index.html#du-an" aria-current="true">Dự án</a><a href="hanh-trinh.html">Hành trình</a></nav></header>
-<main class="wrap">
+<a class="skip" href="#noi-dung">Tới nội dung chính</a>
+<header class="wrap top">
+  <a class="brand" href="index.html">Vũ Ngọc Minh</a>
+  <nav aria-label="Điều hướng chính"><a href="index.html">Trang chủ</a><a href="index.html#du-an" aria-current="page">Dự án</a><a href="hanh-trinh.html">Hành trình</a></nav>
+</header>
+<main class="wrap" id="noi-dung">
 <section class="detail"><a href="index.html#du-an">← Quay lại dự án</a><h1 class="page-title">Dispatch Fleet</h1><p class="stack">Python · Odoo · PostgreSQL</p><p class="intro">Module theo dõi chuyến xe, từ bàn giao cho tài xế đến xác minh khi xe quay về. Điều vận và quản lý theo dõi tiến độ giao hàng theo từng điểm.</p></section>
 <section class="section two"><div><h2>Bài toán</h2><p>Mỗi vai trò xử lý một bước khác nhau. Hệ thống cần kiểm soát quyền chuyển trạng thái và giữ dữ liệu bàn giao nhất quán sau khi xe xuất bến hoặc đã được trả.</p></div><div><h2>Đóng góp</h2><ul><li>Kiểm tra quyền chuyển trạng thái ở tầng model và khóa các trường nghiệp vụ sau mốc bàn giao.</li><li>Gửi thông báo realtime theo các sự kiện nhận xe, duyệt xuất bến và trả xe.</li><li>Triển khai module trên Ubuntu với systemd và xử lý lỗi kết nối WebSocket.</li></ul></div></section>
-<section class="section"><h2>Quy trình vận hành</h2><ol class="flow"><li>Nhận xe · Tài xế</li><li>Xuất bến · Quản lý</li><li>Trả xe · Tài xế</li><li>Xác minh · Điều vận</li><li>Hoàn tất · Quản lý</li></ol></section>
+<section class="section" aria-labelledby="flow"><h2 id="flow">Quy trình vận hành</h2>
+<div class="solo"><section class="demo dispatch" aria-labelledby="dispatch-title">
+  <div class="demo-head"><h3 id="dispatch-title">Chạy thử một chuyến</h3><span>Mô phỏng</span></div>
+  <div class="demo-body">
+    <div class="road"><i></i><svg class="truck" viewBox="0 0 74 48" aria-hidden="true"><rect x="2" y="6" width="44" height="32" rx="5" fill="#f04f35"/><path d="M49 15h11a5 5 0 0 1 4 2l7 9a5 5 0 0 1 1 3v5a4 4 0 0 1-4 4H49z" fill="#2a1826"/><path d="M54 20h5l5 7H54z" fill="#ffe5d9"/><g fill="#2a1826" stroke="#fff" stroke-width="3"><circle cx="16" cy="39" r="7"/><circle cx="58" cy="39" r="7"/></g></svg>
+      <ol class="stops"><li><strong>Nhận xe</strong><span>Tài xế</span></li><li><strong>Xuất bến</strong><span>Quản lý</span></li><li><strong>Trả xe</strong><span>Tài xế</span></li><li><strong>Xác minh</strong><span>Điều vận</span></li><li><strong>Hoàn tất</strong><span>Quản lý</span></li></ol>
+    </div>
+    <p class="ask">Bước tiếp theo: Nhận xe. Bạn thao tác với vai trò nào?</p>
+    <div class="choices" role="group" aria-label="Vai trò thao tác"><button class="choice" type="button" data-role="Tài xế">Tài xế</button><button class="choice" type="button" data-role="Điều vận">Điều vận</button><button class="choice" type="button" data-role="Quản lý">Quản lý</button></div>
+    <p class="log" role="status">Chuyến mới, chưa ai nhận xe. Thử chọn sai vai trò để xem hệ thống chặn.</p>
+    <div class="lock"><span class="lock-state">Dữ liệu bàn giao: còn sửa được</span><button class="plain reset" type="button">Chạy lại</button></div>
+  </div>
+</section></div>
+</section>
 </main>
-<footer class="wrap"><span>© 2026 Vũ Ngọc Minh</span><nav aria-label="Liên kết cuối trang"><a href="https://github.com/itsminh2004" rel="me">GitHub</a><a href="#top">Về đầu trang ↑</a></nav></footer>
+<footer class="wrap">
+  <span>© 2026 Vũ Ngọc Minh</span>
+  <nav aria-label="Liên kết cuối trang"><a href="https://github.com/itsminh2004" rel="me">GitHub</a><a href="#top">Về đầu trang ↑</a></nav>
+</footer>
 </body>
 </html>

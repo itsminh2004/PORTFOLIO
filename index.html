@@ -11,66 +11,82 @@
 <meta name="theme-color" content="#b62e1d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23b62e1d%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Georgia%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%23fffaf4%22 text-anchor=%22middle%22%3EVM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
 </head>
 <body id="top">
-<header class="wrap top"><a class="brand" href="index.html">Vũ Ngọc Minh</a><nav aria-label="Điều hướng chính"><a href="index.html" aria-current="page">Trang chủ</a><a href="index.html#du-an">Dự án</a><a href="hanh-trinh.html">Hành trình</a></nav></header>
-<main class="wrap">
+<a class="skip" href="#noi-dung">Tới nội dung chính</a>
+<header class="wrap top">
+  <a class="brand" href="index.html">Vũ Ngọc Minh</a>
+  <nav aria-label="Điều hướng chính"><a href="index.html" aria-current="page">Trang chủ</a><a href="index.html#du-an">Dự án</a><a href="hanh-trinh.html">Hành trình</a></nav>
+</header>
+<main class="wrap" id="noi-dung">
 <section class="hero" aria-labelledby="name">
-<div><p class="label">Ứng tuyển AI Product Builder · Fullstack</p><h1 id="name">Vũ Ngọc<br>Minh</h1><p class="subtitle">Phát triển sản phẩm web và AI</p><p>Mình xây dựng giao diện, API và các quy trình nghiệp vụ. Hai dự án tiêu biểu là chatbot RAG tư vấn sản phẩm và hệ thống điều vận trên Odoo.</p><a class="button" href="#du-an">Xem dự án →</a></div>
-<div class="demo" id="mo-phong" aria-labelledby="demo-title"><div class="demo-head"><h2 id="demo-title" class="demo-title">Chatbot RAG</h2><span>Mô phỏng</span></div><div class="demo-controls"><p>Chọn một tình huống để xem luồng xử lý bằng dữ liệu mẫu.</p><div class="choices" role="group" aria-label="Tình huống tư vấn"><button class="choice" type="button" data-case="recommend" aria-pressed="true">Tư vấn theo ngân sách</button><button class="choice" type="button" data-case="compare" aria-pressed="false">So sánh cấu hình</button><button class="choice" type="button" data-case="fallback" aria-pressed="false">Tìm kiếm vector trả về rỗng</button></div></div>
-<div class="demo-output" aria-live="polite" aria-atomic="true"><h3 id="scenario">Tìm laptop trong ngân sách 20 triệu</h3><ol class="trace"><li><strong>Phân loại yêu cầu</strong><span>Nhận diện nhu cầu tư vấn và ngân sách 20 triệu.</span></li><li><strong>Truy xuất dữ liệu</strong><span>Tìm sản phẩm phù hợp trong danh mục đã lập chỉ mục.</span></li><li><strong>Tổng hợp phản hồi</strong><span>Đưa thông tin sản phẩm tìm được vào ngữ cảnh cho Gemini.</span></li></ol><p class="outcome">Kết quả mẫu: gợi ý các lựa chọn phù hợp và giải thích điểm nổi bật.</p></div></div>
+  <div>
+    <p class="label">Ứng tuyển Fresher Software Engineer</p>
+    <h1 class="name" id="name"><span class="sr">Vũ Ngọc Minh</span><span class="line" aria-hidden="true"><span>V</span><span>ũ</span><span> </span><span>N</span><span>g</span><span>ọ</span><span>c</span></span><span class="line" aria-hidden="true"><span>M</span><span>i</span><span>n</span><span>h</span></span></h1>
+    <p class="subtitle">Phát triển sản phẩm web và AI</p>
+    <p>Mình xây dựng giao diện, API và các quy trình nghiệp vụ. Hai dự án tiêu biểu là chatbot RAG tư vấn sản phẩm và hệ thống điều vận trên Odoo.</p>
+    <div class="hero-actions"><a class="button" href="#du-an">Xem dự án →</a><a class="button quiet" href="hanh-trinh.html">Hành trình</a></div>
+  </div>
+  <section class="demo rag" aria-labelledby="demo-title">
+    <div class="demo-head"><h2 id="demo-title" class="demo-title">Chatbot RAG</h2><span>Mô phỏng</span></div>
+    <div class="demo-controls"><p>Chọn một tình huống để xem luồng xử lý bằng dữ liệu mẫu.</p><div class="choices" role="group" aria-label="Tình huống tư vấn"><button class="choice" type="button" data-case="recommend" aria-pressed="true">Tư vấn theo ngân sách</button><button class="choice" type="button" data-case="compare" aria-pressed="false">So sánh cấu hình</button><button class="choice" type="button" data-case="fallback" aria-pressed="false">Tìm kiếm vector trả về rỗng</button></div></div>
+    <div class="demo-output"><h3 id="scenario">Tìm laptop trong ngân sách 20 triệu</h3>
+      <svg viewBox="0 0 360 262" role="img" aria-label="Câu hỏi được phân loại, sau đó đi qua ChromaDB hoặc danh mục SQL rồi tới câu trả lời.">
+        <path class="wire" id="w-ask" d="M180 24V92"/><path class="wire" id="w-chroma" d="M180 92C180 138 82 120 82 166"/><path class="wire" id="w-sql" d="M180 92C180 138 278 120 278 166"/><path class="wire" id="w-cross" d="M82 166H278"/><path class="wire" id="w-chroma-out" d="M82 166C82 212 180 192 180 238"/><path class="wire" id="w-sql-out" d="M278 166C278 212 180 192 180 238"/>
+        <circle class="packet" cx="180" cy="24" r="8"/>
+        <g class="node" id="n-ask"><rect x="125" y="5" width="110" height="38" rx="9"/><text x="180" y="29">Câu hỏi</text></g><g class="node" id="n-classify"><rect x="100" y="73" width="160" height="38" rx="9"/><text x="180" y="97">Phân loại yêu cầu</text></g><g class="node" id="n-chroma"><rect x="22" y="147" width="120" height="38" rx="9"/><text x="82" y="171">ChromaDB</text></g><g class="node" id="n-sql"><rect x="208" y="147" width="140" height="38" rx="9"/><text x="278" y="171">Danh mục (SQL)</text></g><g class="node" id="n-answer"><rect x="120" y="219" width="120" height="38" rx="9"/><text x="180" y="243">Trả lời</text></g>
+      </svg>
+      <ol class="trace"><li class="on"><strong>Phân loại yêu cầu</strong><span>Nhận diện nhu cầu tư vấn và ngân sách 20 triệu.</span></li><li><strong>Truy xuất dữ liệu</strong><span>Tìm sản phẩm phù hợp trong danh mục đã lập chỉ mục.</span></li><li><strong>Tổng hợp phản hồi</strong><span>Đưa thông tin sản phẩm tìm được vào ngữ cảnh cho Gemini.</span></li></ol><p class="outcome" role="status">Kết quả mẫu: gợi ý các lựa chọn phù hợp và giải thích điểm nổi bật.</p></div>
+  </section>
 </section>
-<section class="section" id="du-an" aria-labelledby="work"><h2 id="work">Dự án đã xây dựng</h2><div class="cards">
-<article class="card"><p class="stack">Spring Boot · FastAPI · ChromaDB</p><h3>Website bán sản phẩm công nghệ</h3><p>Đồ án tích hợp giao diện cửa hàng, quản trị, đặt hàng và chatbot tư vấn trên dữ liệu sản phẩm.</p><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Xây dựng API sản phẩm, giỏ hàng và đơn hàng, tích hợp luồng thanh toán VNPay.</li><li>Quản lý giá và tồn kho theo biến thể màu và RAM/ROM.</li><li>Tách chatbot thành dịch vụ FastAPI, dùng ChromaDB để truy xuất và truy vấn SQL khi kết quả vector rỗng.</li></ul></details></article>
-<article class="card"><p class="stack">Python · Odoo · PostgreSQL</p><h3>Dispatch Fleet</h3><p>Module điều vận quản lý bàn giao xe, điểm giao hàng và tiến độ chuyến theo vai trò.</p><a href="dispatch-fleet.html">Xem chi tiết Dispatch Fleet →</a><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Kiểm tra quyền chuyển trạng thái ở tầng model và khóa trường nghiệp vụ sau các mốc bàn giao.</li><li>Gửi thông báo theo sự kiện để tài xế, điều vận và quản lý biết bước tiếp theo.</li><li>Triển khai lên Ubuntu bằng systemd và xử lý lỗi kết nối WebSocket sau triển khai.</li></ul></details></article>
-<article class="card"><p class="stack">Ứng dụng web nội bộ</p><h3>Theo dõi tiến độ Ban QLDA</h3><p>Tra cứu danh mục và theo dõi 12 bước từ chủ trương đến quyết toán.</p><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Xây dựng tìm kiếm tiếng Việt không dấu.</li><li>Trình bày cùng dữ liệu tiến độ qua ma trận, Kanban và dòng thời gian để phù hợp nhiều cách tra cứu.</li></ul></details></article>
-</div></section>
+<section class="section" id="du-an" aria-labelledby="work">
+  <h2 id="work">Dự án đã xây dựng</h2>
+  <div class="cards">
+    <article class="card"><p class="stack">Spring Boot · FastAPI · ChromaDB</p><h3>Website bán sản phẩm công nghệ</h3><p>Đồ án tích hợp giao diện cửa hàng, quản trị, đặt hàng và chatbot tư vấn trên dữ liệu sản phẩm.</p><p class="period">11/2025 – 4/2026, Full-stack Developer</p><a href="https://github.com/itsminh2004/Khoa_Luan/tree/master">Xem mã nguồn →</a><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Xây dựng API sản phẩm, giỏ hàng và đơn hàng, tích hợp luồng thanh toán VNPay.</li><li>Quản lý giá và tồn kho theo biến thể màu và RAM/ROM.</li><li>Tách chatbot thành dịch vụ FastAPI, dùng ChromaDB để truy xuất và truy vấn SQL khi kết quả vector rỗng.</li></ul></details></article>
+    <article class="card"><p class="stack">Python · Odoo · PostgreSQL</p><h3>Dispatch Fleet</h3><p>Module điều vận quản lý bàn giao xe, điểm giao hàng và tiến độ chuyến theo vai trò.</p><a href="dispatch-fleet.html">Xem chi tiết Dispatch Fleet →</a><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Kiểm tra quyền chuyển trạng thái ở tầng model và khóa trường nghiệp vụ sau các mốc bàn giao.</li><li>Gửi thông báo theo sự kiện để tài xế, điều vận và quản lý biết bước tiếp theo.</li><li>Triển khai lên Ubuntu bằng systemd và xử lý lỗi kết nối WebSocket sau triển khai.</li></ul></details></article>
+    <article class="card"><p class="stack">Ứng dụng web nội bộ</p><h3>Theo dõi tiến độ Ban QLDA</h3><p>Tra cứu danh mục và theo dõi 12 bước từ chủ trương đến quyết toán.</p><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Xây dựng tìm kiếm tiếng Việt không dấu.</li><li>Trình bày cùng dữ liệu tiến độ qua ma trận, Kanban và dòng thời gian để phù hợp nhiều cách tra cứu.</li></ul></details></article>
+  </div>
+</section>
+<section class="section" aria-labelledby="try">
+  <h2 id="try">Bấm thử quy trình</h2>
+  <div class="demos">
+    <section class="demo dispatch" aria-labelledby="dispatch-title">
+  <div class="demo-head"><h3 id="dispatch-title">Dispatch Fleet</h3><span>Mô phỏng</span></div>
+  <div class="demo-body">
+    <div class="road"><i></i><svg class="truck" viewBox="0 0 74 48" aria-hidden="true"><rect x="2" y="6" width="44" height="32" rx="5" fill="#f04f35"/><path d="M49 15h11a5 5 0 0 1 4 2l7 9a5 5 0 0 1 1 3v5a4 4 0 0 1-4 4H49z" fill="#2a1826"/><path d="M54 20h5l5 7H54z" fill="#ffe5d9"/><g fill="#2a1826" stroke="#fff" stroke-width="3"><circle cx="16" cy="39" r="7"/><circle cx="58" cy="39" r="7"/></g></svg>
+      <ol class="stops"><li><strong>Nhận xe</strong><span>Tài xế</span></li><li><strong>Xuất bến</strong><span>Quản lý</span></li><li><strong>Trả xe</strong><span>Tài xế</span></li><li><strong>Xác minh</strong><span>Điều vận</span></li><li><strong>Hoàn tất</strong><span>Quản lý</span></li></ol>
+    </div>
+    <p class="ask">Bước tiếp theo: Nhận xe. Bạn thao tác với vai trò nào?</p>
+    <div class="choices" role="group" aria-label="Vai trò thao tác"><button class="choice" type="button" data-role="Tài xế">Tài xế</button><button class="choice" type="button" data-role="Điều vận">Điều vận</button><button class="choice" type="button" data-role="Quản lý">Quản lý</button></div>
+    <p class="log" role="status">Chuyến mới, chưa ai nhận xe. Thử chọn sai vai trò để xem hệ thống chặn.</p>
+    <div class="lock"><span class="lock-state">Dữ liệu bàn giao: còn sửa được</span><button class="plain reset" type="button">Chạy lại</button></div>
+  </div>
+</section>
+    <section class="demo progress" aria-labelledby="progress-title">
+      <div class="demo-head"><h3 id="progress-title">Tiến độ Ban QLDA</h3><span>Dữ liệu mẫu</span></div>
+      <div class="demo-body">
+        <div class="tools"><label>Tìm không cần gõ dấu<input type="search" placeholder="truong hoc" autocomplete="off"></label><div class="choices" role="group" aria-label="Cách xem"><button class="choice" type="button" data-view="matrix" aria-pressed="true">Ma trận</button><button class="choice" type="button" data-view="kanban" aria-pressed="false">Kanban</button><button class="choice" type="button" data-view="time" aria-pressed="false">Dòng thời gian</button></div></div>
+        <p class="sr count" role="status"></p>
+        <div class="board"></div>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="section" aria-labelledby="skills">
+  <h2 id="skills">Kỹ năng</h2>
+  <dl class="skills">
+    <div><dt>Ngôn ngữ</dt><dd>Java, Python</dd></div>
+    <div><dt>Giao diện</dt><dd>HTML, CSS, JavaScript</dd></div>
+    <div><dt>Framework</dt><dd>Spring Boot, Spring MVC, Spring Security, Odoo</dd></div>
+    <div><dt>Cơ sở dữ liệu</dt><dd>MySQL, PostgreSQL</dd></div>
+    <div><dt>Công cụ và AI</dt><dd>Git, GitHub, REST API, RAG</dd></div>
+  </dl>
+</section>
 </main>
-<footer class="wrap"><span>© 2026 Vũ Ngọc Minh</span><nav aria-label="Liên kết cuối trang"><a href="https://github.com/itsminh2004" rel="me">GitHub</a><a href="#top">Về đầu trang ↑</a></nav></footer>
-<script>
-const initialTrace = [...document.querySelectorAll('.trace li')].map(item => [
-  item.querySelector('strong').textContent, item.querySelector('span').textContent
-]);
-const scenarios = {
-  recommend: {
-    title: document.querySelector('#scenario').textContent,
-    trace: initialTrace,
-    outcome: document.querySelector('.outcome').textContent
-  },
-  compare: {
-    title: 'So sánh cấu hình hai sản phẩm',
-    trace: [
-      ['Phân loại yêu cầu', 'Nhận diện ý định so sánh.'],
-      ['Đọc dữ liệu danh mục', 'Lấy cấu hình RAM, ROM và giá của từng sản phẩm.'],
-      ['Trình bày dữ liệu', 'Đặt các thông số cạnh nhau để người mua dễ đối chiếu.']
-    ],
-    outcome: 'Kết quả mẫu: bảng so sánh theo RAM, ROM và giá.'
-  },
-  fallback: {
-    title: 'Tiếp tục tư vấn khi truy xuất vector trả về rỗng',
-    trace: [
-      ['Nhận yêu cầu tư vấn', 'Lấy điều kiện về ngân sách và danh mục từ câu hỏi.'],
-      ['Truy xuất vector', 'ChromaDB không trả về sản phẩm phù hợp trong tình huống mẫu.'],
-      ['Truy vấn dự phòng', 'Dùng SQL để tìm trong danh mục theo điều kiện đã nhận diện.']
-    ],
-    outcome: 'Kết quả mẫu: dùng dữ liệu SQL nếu tìm thấy sản phẩm phù hợp.'
-  }
-};
-const choices = document.querySelectorAll('.choice');
-const rows = document.querySelectorAll('.trace li');
-for (const choice of choices) {
-  choice.addEventListener('click', () => {
-    const scenario = scenarios[choice.dataset.case];
-    for (const option of choices) option.setAttribute('aria-pressed', String(option === choice));
-    document.querySelector('#scenario').textContent = scenario.title;
-    rows.forEach((row, index) => {
-      const [label, description] = scenario.trace[index];
-      row.querySelector('strong').textContent = label;
-      row.querySelector('span').textContent = description;
-    });
-    document.querySelector('.outcome').textContent = scenario.outcome;
-  });
-}
-</script>
+<footer class="wrap">
+  <span>© 2026 Vũ Ngọc Minh</span>
+  <nav aria-label="Liên kết cuối trang"><a href="https://github.com/itsminh2004" rel="me">GitHub</a><a href="#top">Về đầu trang ↑</a></nav>
+</footer>
 </body>
 </html>

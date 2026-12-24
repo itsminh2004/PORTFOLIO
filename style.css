@@ -67,3 +67,97 @@ footer{border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
 .journey-layout .button{margin-top:18px}
 .flow li:not(:last-child)::after{content:"→";margin-left:9px;color:var(--accent)}
 footer nav{display:flex;gap:16px}
+html{scroll-behavior:smooth}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;z-index:9;background:var(--white);padding:10px 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.brand,.top nav a{white-space:nowrap}
+.hero h1{cursor:default}
+.line{display:block;white-space:pre}
+.line span{display:inline-block}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero .hero-actions .button{margin-top:0}
+.button{transition:translate .2s,background-color .2s}
+.button:hover{translate:0 -2px}
+.button.quiet{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.button.quiet:hover{background:var(--peach)}
+.card{transition:translate .25s,box-shadow .25s}
+.card:hover{translate:0 -4px;box-shadow:0 14px 28px #63291218}
+.card .period{font-size:.85rem}
+.card .stack{font-size:.82rem;color:var(--accent)}
+.card a,.card summary{display:block;width:fit-content}
+.choice{min-height:36px;transition:background-color .2s}
+.choice:hover{background:var(--peach)}
+.choice[aria-pressed=true]:hover{background:#8d2115}
+
+/* Sơ đồ chatbot RAG */
+.rag svg{display:block;width:100%;max-width:400px;margin:4px auto 10px}
+.wire{fill:none;stroke:var(--line);stroke-width:3}
+.node rect{fill:var(--peach);stroke:var(--line);transition:fill .3s}
+.node text{font:700 14px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;transition:fill .3s}
+.node.on rect{fill:var(--accent)}
+.node.on text{fill:#fff}
+.node.miss rect{fill:var(--white);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4}
+.packet{fill:var(--coral);stroke:var(--white);stroke-width:3}
+.rag .trace{display:grid}
+.rag .trace li{grid-area:1/1;margin:0;opacity:0;translate:10px 0;transition:opacity .3s,translate .3s}
+.rag .trace li.on{opacity:1;translate:0}
+.outcome{transition:opacity .35s}
+.outcome.wait{opacity:.2}
+
+/* Hai demo dưới phần dự án */
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.demo-head h3{font-size:1.25rem;letter-spacing:-.02em}
+.demo-body{padding:18px 20px 20px}
+.road{position:relative;margin-bottom:18px;padding-top:50px}
+.road::before,.road i{content:"";position:absolute;top:47px;height:6px;border-radius:6px;left:10%;width:80%;background:var(--peach)}
+.road i{width:calc(80% * var(--at,0));background:var(--coral);transition:width .9s cubic-bezier(.2,.9,.25,1)}
+.truck{position:absolute;top:0;left:calc(10% + 80% * var(--at,0));width:64px;translate:-50% 0;transition:left .9s cubic-bezier(.2,.9,.25,1)}
+.truck.no{animation:no .45s}
+@keyframes no{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;font-size:.85rem;line-height:1.3}
+.stops li::before{content:"";display:block;position:relative;width:16px;height:16px;margin:-8px auto 9px;border-radius:50%;background:var(--white);border:3px solid var(--line);transition:.3s .4s}
+.stops li.done::before{background:var(--accent);border-color:var(--accent)}
+.stops strong,.stops span{display:block}
+.stops span{color:var(--muted);font-size:.8rem}
+.ask{color:var(--ink);font-weight:700;font-size:.92rem;margin-bottom:8px}
+.log{min-height:3.2em;margin-top:12px;font-size:.92rem}
+.lock{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.plain{background:none;border:0;padding:8px 0;color:var(--accent);font-weight:700}
+.tools label{display:block;font-size:.92rem;font-weight:700;margin-bottom:10px}
+.tools input{display:block;width:100%;min-height:42px;margin-top:5px;padding:8px 12px;font:inherit;font-weight:400;color:var(--ink);background:var(--paper);border:1px solid var(--muted);border-radius:8px}
+.tools input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.board{min-height:222px;margin-top:16px}
+.board ul{list-style:none;margin:0;padding:0}
+.job b{font-size:.92rem;line-height:1.3}
+.job small{color:var(--muted);font-size:.82rem;white-space:nowrap}
+.job-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.matrix .job+.job,.time .job+.job{margin-top:12px}
+.cells{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:5px}
+.cells i{height:17px;border-radius:3px;background:var(--peach)}
+.cells .f{background:var(--accent)}
+.cells .now{background:var(--coral)}
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kanban h4{margin:0 0 6px;font-size:.85rem}
+.kanban ul{display:grid;gap:6px}
+.kanban .job{background:var(--peach);border-radius:8px;padding:9px 10px}
+.kanban .job-top{display:block}
+.track{position:relative;height:17px;margin-top:5px}
+.track::before,.track i{content:"";position:absolute;left:0;right:0;top:6px;height:5px;border-radius:5px;background:var(--peach)}
+.track i{right:auto;width:var(--p);background:var(--accent)}
+.track em{position:absolute;left:var(--p);top:0;width:17px;height:17px;border-radius:50%;translate:-100% 0;background:var(--coral);border:3px solid var(--accent)}
+.none{padding:20px 0}
+
+/* Kỹ năng */
+.skills{margin:0}
+.skills div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:2px 24px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.skills dt{color:var(--muted)}
+.skills dd{margin:0;font-size:1.15rem;font-weight:700}
+.solo{max-width:660px}
+.when{font:700 .9rem/1.5 ui-monospace,Consolas,"Cascadia Mono",monospace;color:var(--accent)}
+.role{color:var(--ink);font-weight:700}
+@media(max-width:900px){.demos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero>*{min-width:0}.hero h1{font-size:clamp(3rem,19vw,7rem)}}
+@media(max-width:520px){.kanban,.skills div{grid-template-columns:minmax(0,1fr)}.flow li{width:100%}.flow li::after{display:none}.brand{font-size:1.15rem}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
