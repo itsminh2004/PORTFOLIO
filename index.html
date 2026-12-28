@@ -27,8 +27,14 @@
     <p class="subtitle">Phát triển sản phẩm web và AI</p>
     <p>Mình xây dựng giao diện, API và các quy trình nghiệp vụ. Hai dự án tiêu biểu là chatbot RAG tư vấn sản phẩm và hệ thống điều vận trên Odoo.</p>
     <div class="hero-actions"><a class="button" href="#du-an">Xem dự án →</a><a class="button quiet" href="hanh-trinh.html">Hành trình</a></div>
+    <ul class="hero-links" aria-label="Thông tin liên hệ">
+      <li><a href="https://github.com/itsminh2004" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="mailto:ngocminh2557@gmail.com">ngocminh2557@gmail.com</a></li>
+      <li><a href="tel:0385686004">0385 686 004</a></li>
+      <li>Phúc Yên, Phú Thọ</li>
+    </ul>
   </div>
-  <section class="demo rag" aria-labelledby="demo-title">
+  <section class="demo rag" id="demo-rag" aria-labelledby="demo-title">
     <div class="demo-head"><h2 id="demo-title" class="demo-title">Chatbot RAG</h2><span>Mô phỏng</span></div>
     <div class="demo-controls"><p>Chọn một tình huống để xem luồng xử lý bằng dữ liệu mẫu.</p><div class="choices" role="group" aria-label="Tình huống tư vấn"><button class="choice" type="button" data-case="recommend" aria-pressed="true">Tư vấn theo ngân sách</button><button class="choice" type="button" data-case="compare" aria-pressed="false">So sánh cấu hình</button><button class="choice" type="button" data-case="fallback" aria-pressed="false">Tìm kiếm vector trả về rỗng</button></div></div>
     <div class="demo-output"><h3 id="scenario">Tìm laptop trong ngân sách 20 triệu</h3>
@@ -43,15 +49,15 @@
 <section class="section" id="du-an" aria-labelledby="work">
   <h2 id="work">Dự án đã xây dựng</h2>
   <div class="cards">
-    <article class="card"><p class="stack">Spring Boot · FastAPI · ChromaDB</p><h3>Website bán sản phẩm công nghệ</h3><p>Đồ án tích hợp giao diện cửa hàng, quản trị, đặt hàng và chatbot tư vấn trên dữ liệu sản phẩm.</p><p class="period">11/2025 – 4/2026, Full-stack Developer</p><a href="https://github.com/itsminh2004/Khoa_Luan/tree/master">Xem mã nguồn →</a><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Xây dựng API sản phẩm, giỏ hàng và đơn hàng, tích hợp luồng thanh toán VNPay.</li><li>Quản lý giá và tồn kho theo biến thể màu và RAM/ROM.</li><li>Tách chatbot thành dịch vụ FastAPI, dùng ChromaDB để truy xuất và truy vấn SQL khi kết quả vector rỗng.</li></ul></details></article>
-    <article class="card"><p class="stack">Python · Odoo · PostgreSQL</p><h3>Dispatch Fleet</h3><p>Module điều vận quản lý bàn giao xe, điểm giao hàng và tiến độ chuyến theo vai trò.</p><a href="dispatch-fleet.html">Xem chi tiết Dispatch Fleet →</a><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Kiểm tra quyền chuyển trạng thái ở tầng model và khóa trường nghiệp vụ sau các mốc bàn giao.</li><li>Gửi thông báo theo sự kiện để tài xế, điều vận và quản lý biết bước tiếp theo.</li><li>Triển khai lên Ubuntu bằng systemd và xử lý lỗi kết nối WebSocket sau triển khai.</li></ul></details></article>
-    <article class="card"><p class="stack">Ứng dụng web nội bộ</p><h3>Theo dõi tiến độ Ban QLDA</h3><p>Tra cứu danh mục và theo dõi 12 bước từ chủ trương đến quyết toán.</p><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Xây dựng tìm kiếm tiếng Việt không dấu.</li><li>Trình bày cùng dữ liệu tiến độ qua ma trận, Kanban và dòng thời gian để phù hợp nhiều cách tra cứu.</li></ul></details></article>
+    <article class="card"><p class="stack">Spring Boot · FastAPI · ChromaDB</p><h3>Website bán sản phẩm công nghệ</h3><p>Đồ án tích hợp giao diện cửa hàng, quản trị, đặt hàng và chatbot tư vấn trên dữ liệu sản phẩm.</p><p class="period">11/2025 – 4/2026 · Full-stack Developer</p><div class="card-links"><a href="https://github.com/itsminh2004/Khoa_Luan/tree/master" target="_blank" rel="noopener">Xem mã nguồn →</a><a href="#demo-rag">Mô phỏng RAG ↑</a></div><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Xây dựng API sản phẩm, giỏ hàng, đơn hàng bằng Spring Boot &amp; JdbcTemplate, tích hợp thanh toán VNPay.</li><li>Xây dựng trang quản trị sản phẩm, tồn kho theo biến thể màu và RAM/ROM, đơn hàng và người dùng.</li><li>Tách chatbot thành dịch vụ FastAPI, dùng ChromaDB + Gemini API để truy xuất và truy vấn SQL khi kết quả vector rỗng.</li></ul></details></article>
+    <article class="card"><p class="stack">Python · Odoo · PostgreSQL</p><h3>Dispatch Fleet</h3><p>Module điều vận quản lý bàn giao xe, điểm giao hàng và tiến độ chuyến theo vai trò.</p><p class="period">2026 · WDW Company Limited</p><div class="card-links"><a href="dispatch-fleet.html">Xem chi tiết →</a><a href="#demo-dispatch">Chạy thử ↓</a></div><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Kiểm tra quyền chuyển trạng thái ở tầng model và khóa trường nghiệp vụ sau các mốc bàn giao.</li><li>Gửi thông báo theo sự kiện để tài xế, điều vận và quản lý biết bước tiếp theo.</li><li>Triển khai lên Ubuntu bằng systemd và xử lý lỗi kết nối WebSocket sau triển khai.</li></ul></details></article>
+    <article class="card"><p class="stack">Hệ thống vận hành</p><h3>Ban QLDA</h3><p>Hệ thống vận hành quản lý danh mục công việc và theo dõi tiến độ 12 bước từ chủ trương đến quyết toán.</p><p class="period">2026 · Hệ thống vận hành nội bộ</p><div class="card-links"><a href="#demo-qlda">Chạy thử mô phỏng ↓</a></div><details><summary>Đóng góp và quyết định kỹ thuật</summary><ul><li>Xây dựng tìm kiếm tiếng Việt không dấu giúp tra cứu nhanh danh mục dự án.</li><li>Trình bày cùng dữ liệu tiến độ qua ma trận, Kanban và dòng thời gian để phù hợp nhiều cách tra cứu.</li></ul></details></article>
   </div>
 </section>
 <section class="section" aria-labelledby="try">
   <h2 id="try">Bấm thử quy trình</h2>
   <div class="demos">
-    <section class="demo dispatch" aria-labelledby="dispatch-title">
+    <section class="demo dispatch" id="demo-dispatch" aria-labelledby="dispatch-title">
   <div class="demo-head"><h3 id="dispatch-title">Dispatch Fleet</h3><span>Mô phỏng</span></div>
   <div class="demo-body">
     <div class="road"><i></i><svg class="truck" viewBox="0 0 74 48" aria-hidden="true"><rect x="2" y="6" width="44" height="32" rx="5" fill="#f04f35"/><path d="M49 15h11a5 5 0 0 1 4 2l7 9a5 5 0 0 1 1 3v5a4 4 0 0 1-4 4H49z" fill="#2a1826"/><path d="M54 20h5l5 7H54z" fill="#ffe5d9"/><g fill="#2a1826" stroke="#fff" stroke-width="3"><circle cx="16" cy="39" r="7"/><circle cx="58" cy="39" r="7"/></g></svg>
@@ -63,7 +69,7 @@
     <div class="lock"><span class="lock-state">Dữ liệu bàn giao: còn sửa được</span><button class="plain reset" type="button">Chạy lại</button></div>
   </div>
 </section>
-    <section class="demo progress" aria-labelledby="progress-title">
+    <section class="demo progress" id="demo-qlda" aria-labelledby="progress-title">
       <div class="demo-head"><h3 id="progress-title">Tiến độ Ban QLDA</h3><span>Dữ liệu mẫu</span></div>
       <div class="demo-body">
         <div class="tools"><label>Tìm không cần gõ dấu<input type="search" placeholder="truong hoc" autocomplete="off"></label><div class="choices" role="group" aria-label="Cách xem"><button class="choice" type="button" data-view="matrix" aria-pressed="true">Ma trận</button><button class="choice" type="button" data-view="kanban" aria-pressed="false">Kanban</button><button class="choice" type="button" data-view="time" aria-pressed="false">Dòng thời gian</button></div></div>
@@ -77,16 +83,16 @@
   <h2 id="skills">Kỹ năng</h2>
   <dl class="skills">
     <div><dt>Ngôn ngữ</dt><dd>Java, Python</dd></div>
-    <div><dt>Giao diện</dt><dd>HTML, CSS, JavaScript</dd></div>
-    <div><dt>Framework</dt><dd>Spring Boot, Spring MVC, Spring Security, Odoo</dd></div>
-    <div><dt>Cơ sở dữ liệu</dt><dd>MySQL, PostgreSQL</dd></div>
-    <div><dt>Công cụ và AI</dt><dd>Git, GitHub, REST API, RAG</dd></div>
+    <div><dt>Giao diện</dt><dd>HTML, CSS, JavaScript, JSP</dd></div>
+    <div><dt>Framework</dt><dd>Spring Boot, Spring MVC, Spring Security, JdbcTemplate, FastAPI, Odoo</dd></div>
+    <div><dt>Cơ sở dữ liệu</dt><dd>MySQL, PostgreSQL, SQLite</dd></div>
+    <div><dt>Công cụ và AI</dt><dd>Git, GitHub, REST API, RAG, ChromaDB, Gemini API, Ubuntu (systemd)</dd></div>
   </dl>
 </section>
 </main>
 <footer class="wrap">
   <span>© 2026 Vũ Ngọc Minh</span>
-  <nav aria-label="Liên kết cuối trang"><a href="https://github.com/itsminh2004" rel="me">GitHub</a><a href="#top">Về đầu trang ↑</a></nav>
+  <nav aria-label="Liên kết cuối trang"><a href="https://github.com/itsminh2004" target="_blank" rel="noopener">GitHub</a><a href="mailto:ngocminh2557@gmail.com">ngocminh2557@gmail.com</a><a href="tel:0385686004">0385 686 004</a><a href="#top">Về đầu trang ↑</a></nav>
 </footer>
 </body>
 </html>

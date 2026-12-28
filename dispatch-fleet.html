@@ -22,6 +22,7 @@
 <main class="wrap" id="noi-dung">
 <section class="detail"><a href="index.html#du-an">← Quay lại dự án</a><h1 class="page-title">Dispatch Fleet</h1><p class="stack">Python · Odoo · PostgreSQL</p><p class="intro">Module theo dõi chuyến xe, từ bàn giao cho tài xế đến xác minh khi xe quay về. Điều vận và quản lý theo dõi tiến độ giao hàng theo từng điểm.</p></section>
 <section class="section two"><div><h2>Bài toán</h2><p>Mỗi vai trò xử lý một bước khác nhau. Hệ thống cần kiểm soát quyền chuyển trạng thái và giữ dữ liệu bàn giao nhất quán sau khi xe xuất bến hoặc đã được trả.</p></div><div><h2>Đóng góp</h2><ul><li>Kiểm tra quyền chuyển trạng thái ở tầng model và khóa các trường nghiệp vụ sau mốc bàn giao.</li><li>Gửi thông báo realtime theo các sự kiện nhận xe, duyệt xuất bến và trả xe.</li><li>Triển khai module trên Ubuntu với systemd và xử lý lỗi kết nối WebSocket.</li></ul></div></section>
+<section class="section two"><div><h2>Thách thức kỹ thuật</h2><ul><li><strong>Kiểm soát dữ liệu ở tầng model:</strong> Kiểm tra quyền chuyển trạng thái trực tiếp trong model Odoo thay vì chỉ ẩn nút trên giao diện, khóa các trường bàn giao sau mốc xuất bến.</li><li><strong>Triển khai &amp; realtime:</strong> Cấu hình chạy dịch vụ trên Ubuntu bằng systemd và xử lý lỗi kết nối WebSocket để thông báo theo sự kiện hoạt động ổn định.</li></ul></div><div><h2>Phân quyền theo mốc</h2><ul><li><strong>Tài xế:</strong> Thực hiện nhận xe và trả xe khi hoàn thành giao hàng.</li><li><strong>Điều vận:</strong> Xác minh tình trạng xe và thông tin bàn giao khi xe quay về.</li><li><strong>Quản lý:</strong> Duyệt xuất bến và xác nhận hoàn tất chuyến xe.</li></ul></div></section>
 <section class="section" aria-labelledby="flow"><h2 id="flow">Quy trình vận hành</h2>
 <div class="solo"><section class="demo dispatch" aria-labelledby="dispatch-title">
   <div class="demo-head"><h3 id="dispatch-title">Chạy thử một chuyến</h3><span>Mô phỏng</span></div>
@@ -39,7 +40,7 @@
 </main>
 <footer class="wrap">
   <span>© 2026 Vũ Ngọc Minh</span>
-  <nav aria-label="Liên kết cuối trang"><a href="https://github.com/itsminh2004" rel="me">GitHub</a><a href="#top">Về đầu trang ↑</a></nav>
+  <nav aria-label="Liên kết cuối trang"><a href="https://github.com/itsminh2004" target="_blank" rel="noopener">GitHub</a><a href="mailto:ngocminh2557@gmail.com">ngocminh2557@gmail.com</a><a href="tel:0385686004">0385 686 004</a><a href="#top">Về đầu trang ↑</a></nav>
 </footer>
 </body>
 </html>

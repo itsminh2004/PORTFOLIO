@@ -90,7 +90,8 @@ const cases = {
     trace: [
       ['Nhận yêu cầu tư vấn', 'Lấy điều kiện về ngân sách và danh mục từ câu hỏi.'],
       ['Truy xuất vector', 'ChromaDB không trả về sản phẩm phù hợp trong tình huống mẫu.'],
-      ['Truy vấn dự phòng', 'Dùng SQL để tìm trong danh mục theo điều kiện đã nhận diện.']
+      ['Truy vấn dự phòng', 'Dùng SQL để tìm trong danh mục theo điều kiện đã nhận diện.'],
+      ['Tổng hợp phản hồi', 'Đưa sản phẩm tìm được từ SQL vào ngữ cảnh để tạo câu trả lời.']
     ],
     outcome: 'Kết quả mẫu: dùng dữ liệu SQL nếu tìm thấy sản phẩm phù hợp.'
   }
@@ -98,7 +99,7 @@ const cases = {
 
 function setUpRag(demo) {
   const packet = $('.packet', demo);
-  const rows = $$('.trace li', demo);
+  const traceList = $('.trace', demo);
   const outcome = $('.outcome', demo);
   const buttons = $$('.choice', demo);
   let turn = 0;
@@ -126,11 +127,8 @@ function setUpRag(demo) {
     $('#scenario').textContent = scenario.title;
     outcome.textContent = scenario.outcome;
     outcome.classList.toggle('wait', !calm.matches);
-    rows.forEach((row, i) => {
-      $('strong', row).textContent = scenario.trace[i][0];
-      $('span', row).textContent = scenario.trace[i][1];
-      row.classList.remove('on');
-    });
+    traceList.innerHTML = scenario.trace.map(([title, desc]) => `<li><strong>${title}</strong><span>${desc}</span></li>`).join('');
+    const rows = $$('li', traceList);
     for (const node of $$('.node', demo)) node.classList.remove('on', 'miss');
     $('#n-ask').classList.add('on');
     for (const [i, [wire, node, miss]] of scenario.legs.entries()) {
@@ -248,7 +246,7 @@ function setUpProgress(demo) {
     button.addEventListener('click', () => {
       press(buttons, button);
       view = button.dataset.view;
-      if (document.startViewTransition && !calm.matches) document.startViewTransition(draw);
+      if (document.startViewTransition && !calm.matches && window.innerWidth > 760) document.startViewTransition(draw);
       else draw();
     });
   }
