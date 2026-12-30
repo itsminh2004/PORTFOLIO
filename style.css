@@ -72,6 +72,8 @@ html{scroll-behavior:smooth}
 .skip:focus{left:12px;top:12px;z-index:9;background:var(--white);padding:10px 16px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .brand,.top nav a{white-space:nowrap}
+.top nav .lang{padding:3px 10px;border:1px solid var(--accent);border-radius:7px;color:var(--accent);font-weight:700}
+.top nav .lang:hover{background:var(--peach);text-decoration:none}
 .hero h1{cursor:default}
 .line{display:block;white-space:pre}
 .line span{display:inline-block}
