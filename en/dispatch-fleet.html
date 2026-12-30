@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dispatch Fleet: an Odoo dispatch module that manages vehicle handover, delivery stops and trip progress by role.">
+<title>Dispatch Fleet — Vũ Ngọc Minh</title>
+<meta property="og:title" content="Dispatch Fleet — Vũ Ngọc Minh">
+<meta property="og:description" content="Dispatch Fleet: an Odoo dispatch module that manages vehicle handover, delivery stops and trip progress by role.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#b62e1d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23b62e1d%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Georgia%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%23fffaf4%22 text-anchor=%22middle%22%3EVM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<script src="../main.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to main content</a>
+<header class="wrap top">
+  <a class="brand" href="index.html">Vũ Ngọc Minh</a>
+  <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#projects" aria-current="page">Projects</a><a href="journey.html">Journey</a><a class="lang" href="../dispatch-fleet.html" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+</header>
+<main class="wrap" id="content">
+<section class="detail"><a href="index.html#projects">← Back to projects</a><h1 class="page-title">Dispatch Fleet</h1><p class="stack">Python · Odoo · PostgreSQL</p><p class="intro">A module that tracks each trip, from handing the vehicle to the driver to verifying it on return. Dispatchers and managers follow delivery progress stop by stop.</p></section>
+<section class="section two"><div><h2>The problem</h2><p>Each role handles a different step. The system has to control who can change a trip's state and keep handover data consistent after the vehicle departs or is returned.</p></div><div><h2>My contributions</h2><ul><li>Enforced state-change permissions in the model layer and locked business fields after handover.</li><li>Sent real-time notifications when a vehicle is picked up, cleared to depart and returned.</li><li>Deployed the module on Ubuntu with systemd and fixed WebSocket connection errors.</li></ul></div></section>
+<section class="section two"><div><h2>Technical challenges</h2><ul><li><strong>Data control in the model layer:</strong> Permissions are checked in the Odoo model itself instead of only hiding buttons in the interface, and handover fields are locked after departure.</li><li><strong>Deployment &amp; real time:</strong> Set up the service on Ubuntu with systemd and fixed WebSocket connection errors so event notifications work reliably.</li></ul></div><div><h2>Permissions by milestone</h2><ul><li><strong>Driver:</strong> Picks up the vehicle and returns it once deliveries are done.</li><li><strong>Dispatcher:</strong> Verifies the vehicle's condition and handover details on return.</li><li><strong>Manager:</strong> Approves departure and confirms the trip is complete.</li></ul></div></section>
+<section class="section" aria-labelledby="flow"><h2 id="flow">Operating workflow</h2>
+<div class="solo"><section class="demo dispatch" aria-labelledby="dispatch-title">
+  <div class="demo-head"><h3 id="dispatch-title">Run a trip</h3><span>Simulation</span></div>
+  <div class="demo-body">
+    <div class="road"><i></i><svg class="truck" viewBox="0 0 74 48" aria-hidden="true"><rect x="2" y="6" width="44" height="32" rx="5" fill="#f04f35"/><path d="M49 15h11a5 5 0 0 1 4 2l7 9a5 5 0 0 1 1 3v5a4 4 0 0 1-4 4H49z" fill="#2a1826"/><path d="M54 20h5l5 7H54z" fill="#ffe5d9"/><g fill="#2a1826" stroke="#fff" stroke-width="3"><circle cx="16" cy="39" r="7"/><circle cx="58" cy="39" r="7"/></g></svg>
+      <ol class="stops"><li><strong>Pick up</strong><span>Driver</span></li><li><strong>Depart</strong><span>Manager</span></li><li><strong>Return</strong><span>Driver</span></li><li><strong>Verify</strong><span>Dispatcher</span></li><li><strong>Complete</strong><span>Manager</span></li></ol>
+    </div>
+    <p class="ask">Next step: Pick up. Which role are you acting as?</p>
+    <div class="choices" role="group" aria-label="Acting role"><button class="choice" type="button" data-role="Driver">Driver</button><button class="choice" type="button" data-role="Dispatcher">Dispatcher</button><button class="choice" type="button" data-role="Manager">Manager</button></div>
+    <p class="log" role="status">New trip, vehicle not picked up yet. Try the wrong role to see the system block it.</p>
+    <div class="lock"><span class="lock-state">Handover data: editable</span><button class="plain reset" type="button">Restart</button></div>
+  </div>
+</section></div>
+</section>
+</main>
+<footer class="wrap">
+  <span>© 2026 Vũ Ngọc Minh</span>
+  <nav aria-label="Footer links"><a href="https://github.com/itsminh2004" target="_blank" rel="noopener">GitHub</a><a href="mailto:ngocminh2557@gmail.com">ngocminh2557@gmail.com</a><a href="tel:0385686004">0385 686 004</a><a href="#top">Back to top ↑</a></nav>
+</footer>
+</body>
+</html>
